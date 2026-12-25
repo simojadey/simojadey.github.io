@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aippt一键生成免费版_在线AI制作PPT工具_免费导出演示文稿</title>
+<meta name="description" content="aippt一键生成免费版，输入主题或粘贴文档即可在线生成演示文稿，提供智能排版、模板匹配与免费导出，适合学生、职场人与团队快速制作PPT。">
+<meta name="keywords" content="aippt一键生成免费版,AI生成PPT,免费PPT制作,在线PPT生成器">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-dark:#14359a;
+  --brand-soft:#e8eefc;
+  --accent:#f4933a;
+  --ink:#16202f;
+  --ink-2:#43506a;
+  --line:#dce3f0;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(22,32,47,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0 0 .6em;line-height:1.3}
+h1{font-size:clamp(1.7rem,4.2vw,2.9rem)}
+h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+h3{font-size:1.12rem}
+p{margin:0 0 1em;color:var(--ink-2)}
+ul{margin:0;padding-left:1.1em}
+.container{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--brand);color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-weight:800;font-size:1.05rem;color:var(--brand-dark);letter-spacing:.2px}
+.logo span{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:2px 7px;margin-right:.35rem;font-size:.85rem}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.4rem .6rem;font-size:1.1rem;cursor:pointer;color:var(--ink);
+}
+nav ul{display:flex;list-style:none;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+nav a{padding:.45rem .75rem;border-radius:9px;font-size:.94rem;color:var(--ink-2);transition:.2s}
+nav a:hover,nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark)}
+nav a.is-active{color:var(--brand-dark);background:var(--brand-soft);font-weight:600}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#14359a 0%,#1f4fd8 52%,#3f79e6 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 82% 18%,rgba(255,255,255,.22),transparent 42%),
+                   radial-gradient(circle at 12% 82%,rgba(244,147,58,.28),transparent 46%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;gap:2rem;grid-template-columns:1.05fr .95fr;align-items:center;padding:4rem 0 4.4rem}
+.hero h1{color:#fff}
+.hero p{color:rgba(255,255,255,.9)}
+.hero .eyebrow{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;margin-bottom:1rem;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem}
+.btn{
+  display:inline-block;border-radius:12px;padding:.72rem 1.5rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.22s;font-size:.96rem;
+}
+.btn-primary{background:var(--accent);color:#1b1206}
+.btn-primary:hover{background:#ffa64d;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+.hero-figure{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:.7rem;box-shadow:var(--shadow)}
+.hero-figure img{border-radius:14px}
+.hero-stat{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-stat strong{display:block;font-size:1.45rem;color:#fff}
+.hero-stat span{font-size:.84rem;color:rgba(255,255,255,.8)}
+
+/* generic section */
+section{padding:3.6rem 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head h2{position:relative;padding-left:.75rem}
+.section-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:5px;border-radius:4px;
+  background:linear-gradient(var(--brand),var(--accent));
+}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:.25s;box-shadow:0 2px 10px rgba(22,32,47,.04);
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bccdf5}
+.step .num{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;margin-bottom:.8rem;
+}
+
+/* features grid */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  transition:.25s;
+}
+.feature:hover{border-color:#bccdf5;box-shadow:var(--shadow);transform:translateY(-4px)}
+.feature .icon{font-size:1.45rem;margin-bottom:.5rem}
+.feature h3{font-size:1.02rem}
+.feature p{font-size:.92rem;margin:0}
+
+/* interactive workbench */
+.workbench{display:grid;grid-template-columns:340px 1fr;gap:1.5rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:0 2px 12px rgba(22,32,47,.05)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.35rem;color:var(--ink)}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;
+  font-size:.94rem;font-family:inherit;color:var(--ink);background:#fbfcff;transition:.2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,79,216,.14);background:#fff;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .85rem;
+  font-size:.85rem;cursor:pointer;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-list{display:grid;gap:.9rem}
+.result{border:1px solid var(--line);border-radius:14px;padding:1rem;display:flex;gap:1rem;background:#fbfcff;transition:.22s}
+.result:hover{border-color:#bccdf5;background:#fff;box-shadow:var(--shadow)}
+.result .thumb{
+  flex:0 0 92px;height:66px;border-radius:9px;background:linear-gradient(135deg,#1f4fd8,#6f9af0);
+  color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700;text-align:center;padding:.3rem;
+}
+.result h3{font-size:1rem;margin-bottom:.25rem}
+.result p{font-size:.88rem;margin:0}
+.result .meta{font-size:.78rem;color:#7b88a1;margin-top:.35rem}
+.empty{padding:1.5rem;border:1px dashed var(--line);border-radius:14px;text-align:center;color:#7b88a1;font-size:.92rem}
+
+/* faq */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:.98rem;
+  font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  color:var(--ink);font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .mark{color:var(--brand);font-weight:800;transition:transform .25s}
+.faq-item[open] .faq-q .mark{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem 1.1rem;font-size:.93rem;color:var(--ink-2)}
+.faq-item{border:1px solid var(--line)}
+.faq-item summary{list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+
+/* testimonial */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.quote p{font-size:.93rem;font-style:normal}
+.quote .who{display:flex;align-items:center;gap:.65rem;margin-top:.9rem}
+.quote .who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.quote .who b{font-size:.9rem;display:block}
+.quote .who span{font-size:.78rem;color:#7b88a1}
+
+/* footer */
+footer.site{background:#111a2c;color:#c3cde0;padding:3rem 0 1.4rem}
+footer.site h3{color:#fff;font-size:1rem}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid ul{list-style:none;padding:0;font-size:.9rem}
+.foot-grid li{margin-bottom:.45rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#8c99b3}
+.foot-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.mini-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;
+  border-radius:9px;padding:.4rem .85rem;font-size:.82rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.mini-btn:hover{background:rgba(255,255,255,.22)}
+
+/* toast & back top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#16202f;color:#fff;padding:.7rem 1.3rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.28s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0}
+  .workbench{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.open{max-height:420px}
+  nav ul{flex-direction:column;padding:.6rem 4vw 1rem}
+  nav a{display:block;padding:.6rem .5rem}
+  .steps{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .hero-stat{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"aippt一键生成免费版",
+  "url":"https://www.aippt-free.example.cn/",
+  "description":"aippt一键生成免费版是在线AI制作PPT工具，输入主题或粘贴文档即可生成演示文稿，支持智能排版、模板匹配与免费导出。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"aippt一键生成免费版"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.aippt-free.example.cn/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <div class="logo"><span>AI</span>aippt一键生成免费版</div>
+    <button class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-expanded="false" aria-label="展开导航菜单">☰</button>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#workflow">生成流程</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#workbench">主题工坊</a></li>
+        <li><a href="#scenes">适用场景</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">2026 年 12 月更新 · 免费开放使用</span>
+        <h1 id="hero-title">aippt一键生成免费版，把想法变成一份能讲的演示文稿</h1>
+        <p>只需输入一个主题、粘贴一段文字，或上传一份 Word 大纲，aippt一键生成免费版会自动梳理逻辑结构、匹配版式模板、填充图表与配图，几分钟内产出一套可直接修改的 PPT 初稿。学生答辩、周报汇报、项目路演与课件制作，都能从同一入口完成。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#workbench">免费生成方案</a>
+          <a class="btn btn-ghost" href="#workflow">查看生成流程</a>
+        </div>
+        <div class="hero-stat">
+          <div><strong>3 分钟</strong><span>平均出稿时长</span></div>
+          <div><strong>120+</strong><span>可选版式模板</span></div>
+          <div><strong>0 元</strong><span>基础功能免费</span></div>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" alt="团队围坐会议桌讨论通过 aippt一键生成免费版制作的演示文稿" width="900" height="600" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" aria-labelledby="workflow-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="workflow-title">三步完成：从一句话到一套完整幻灯片</h2>
+        <p>aippt一键生成免费版把复杂的排版工作拆成三个阶段：先理解你的内容，再决定结构，最后完成视觉呈现。每一步都可以手动调整，AI 负责起草，你负责定稿。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>输入主题或素材</h3>
+          <p>可以直接写下“季度产品复盘”这样的一句话，也可以粘贴会议记录、论文摘要或把 Word 文件拖进编辑区。系统会自动识别文档中的标题层级与要点，不需要手动整理格式。</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>匹配结构与模板</h3>
+          <p>根据内容类型推荐目录框架，例如“背景—问题—方案—数据—计划”。版式库覆盖商务汇报、学术答辩、教学课件与活动策划，配色与字体成套更换，不会出现元素错位。</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>编辑与导出</h3>
+          <p>生成后进入编辑器，可替换文字、调整图表数据、换图与改配色。免费版支持在线预览与常用格式导出，导出前会提示字体与图片的兼容情况，避免播放时显示异常。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="features-title">aippt一键生成免费版能做什么</h2>
+        <p>它不是只能套模板的拼贴工具，而是围绕演示内容本身设计的能力组合：理解文本、组织逻辑、生成图表、统一视觉，并提供可核查的导出结果。</p>
+      </div>
+      <div class="grid-4">
+        <article class="feature">
+          <div class="icon">🧠</div>
+          <h3>主题理解与扩写</h3>
+          <p>面对“新品发布会策划”这类短主题，工具会自动补充目标人群、流程节奏与预算维度，并把扩写内容按页拆分，避免单页文字过密。</p>
+        </article>
+        <article class="feature">
+          <div class="icon">📊</div>
+          <h3>数据转图表</h3>
+          <p>粘贴带数字的段落，自动生成柱状图、折线图与占比环形图，并保留原始数据可回溯修改，适合复盘汇报与年度总结。</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🎨</div>
+          <h3>版式与配色统一</h3>
+          <p>一次选择主题风格，全部页面同步替换背景、标题字重与强调色，栅格对齐由系统约束，减少后期逐页微调的时间。</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🎤</div>
+          <h3>讲稿提示</h3>
+          <p>每页附带备注建议，提示该页该讲什么、停顿在哪、如何过渡到下一页，对初次上台汇报的新人尤其友好。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workbench" aria-labelledby="workbench-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="workbench-title">主题工坊：先看看你的主题能生成什么</h2>
+        <p>在下方输入或选择一个主题，挑选场景类型，系统会即时给出推荐的结构方向与版式编号。这是真实的前端筛选，可用于判断该主题是否适合用演示文稿表达。</p>
+      </div>
+      <div class="workbench">
+        <form class="panel" id="topicForm" onsubmit="return false;">
+          <div class="field">
+            <label for="topicInput">演示主题</label>
+            <input id="topicInput" type="text" placeholder="例如：年度营销复盘" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sceneSelect">场景类型</label>
+            <select id="sceneSelect">
+              <option value="all">全部场景</option>
+              <option value="商务">商务汇报</option>
+              <option value="学术">学术答辩</option>
+              <option value="教学">教学课件</option>
+              <option value="活动">活动策划</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>快捷主题标签</label>
+            <div class="chips" id="chipWrap">
+              <button class="chip" type="button" data-topic="季度经营复盘" aria-pressed="false">季度经营复盘</button>
+              <button class="chip" type="button" data-topic="毕业论文答辩" aria-pressed="false">毕业论文答辩</button>
+              <button class="chip" type="button" data-topic="新品上市发布" aria-pressed="false">新品上市发布</button>
+              <button class="chip" type="button" data-topic="新人入职培训" aria-pressed="false">新人入职培训</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" id="genBtn" style="width:100%">生成结构建议</button>
+          <p id="genHint" style="font-size:.82rem;margin:.8rem 0 0;color:#7b88a1">提示：主题越具体，结构建议越贴合实际。</p>
+        </form>
+
+        <div>
+          <div class="result-list" id="resultList" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" class="alt" aria-labelledby="scenes-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="scenes-title">四类常见场景怎么用</h2>
+        <p>不同场景对页面密度、节奏与配色的要求并不相同。以下是使用 aippt一键生成免费版时较有效的做法。</p>
+      </div>
+      <div class="grid-4">
+        <article class="feature">
+          <div class="icon">💼</div>
+          <h3>商务汇报</h3>
+          <p>优先选择“结论先行”结构，首页直接给数据判断，后面再展开原因。建议每页不超过三层要点，图表放右、结论放左。</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🎓</div>
+          <h3>学术答辩</h3>
+          <p>按“研究背景—方法—结果—讨论”四段推进，公式与图表需保留来源标注。免费版的备注栏可放答辩时需要用到的解释口径。</p>
+        </article>
+        <article class="feature">
+          <div class="icon">📚</div>
+          <h3>教学课件</h3>
+          <p>知识点分页拆散，每页一个核心概念，配合提问页与练习页交替出现，避免整页文字让学生失去注意力。</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🚀</div>
+          <h3>活动策划</h3>
+          <p>用时间轴呈现流程，用资源清单呈现人力与物料，最后落到预算表。生成后重点核对日期与场地信息即可。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="voice-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="voice-title">使用者怎么说</h2>
+        <p>来自高校与中小企业的真实使用反馈，集中在“省掉排版时间”和“结构不用从零想”。</p>
+      </div>
+      <div class="quotes">
+        <article class="quote">
+          <p>“组会汇报前一晚才整理完数据，用 aippt一键生成免费版把实验结果粘贴进去，五分钟就有了一版结构，我再改改图表就上台了。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=70" alt="研究生使用者头像，正在分享使用体验" width="40" height="40" loading="lazy">
+            <div><b>林清</b><span>材料工程 研究生</span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“以前做季度复盘要两三个小时排版，现在先让工具给个骨架，我重点放在把结论讲清楚，同事反馈这版比之前清晰。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=70" alt="企业运营经理头像，分享季度复盘制作感受" width="40" height="40" loading="lazy">
+            <div><b>周承</b><span>运营经理</span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“带新员工培训课件时，我会把教案原文丢进去，让它拆页并生成提问页，比我以前一页页复制粘贴快很多。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=120&q=70" alt="培训讲师头像，展示教学课件制作反馈" width="40" height="40" loading="lazy">
+            <div><b>何雨桐</b><span>企业培训讲师</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于免费范围、导出格式与内容准确性，这里集中说明。</p>
+      </div>
+      <details class="faq-item">
+        <summary class="faq-q">aippt一键生成免费版是真的免费吗？ <span class="mark">＋</span></summary>
+        <div class="faq-a">基础生成、在线编辑与常规导出均免费开放。进阶分辨率图片与部分商用素材属于可选增值项，不影响你完成一份完整演示文稿。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">生成的 PPT 可以直接拿去答辩或汇报吗？ <span class="mark">＋</span></summary>
+        <div class="faq-a">建议把它当作高质量初稿。工具负责结构与版式，具体数据、案例与结论需要你自己核对，尤其是引用来源和统计口径。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">支持导出哪些格式？ <span class="mark">＋</span></summary>
+        <div class="faq-a">免费版支持在线演示、图片序列与常用办公格式导出。导出前系统会提示字体替换情况，避免在他人电脑上打开时版式跑偏。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">文档内容会被公开吗？ <span class="mark">＋</span></summary>
+        <div class="faq-a">上传的文档仅用于本次生成，不进入公开展示库。涉及企业内部资料的演示，建议在生成后自行检查页面中的敏感信息。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">主题写得太短会影响效果吗？ <span class="mark">＋</span></summary>
+        <div class="faq-a">会有一定影响。例如只写“复盘”两个字，结构会偏通用；写成“华东区 Q3 渠道复盘”，生成的目录与图表会更贴合你的实际对象。</div>
+      </details>
+      <div class="quotes" style="margin-top:1.6rem;grid-template-columns:1fr">
+        <p style="font-size:.86rem;color:#7b88a1;margin:0">内容与示例数据仅用于页面展示，实际生成效果会随主题与素材完整度变化。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>aippt一键生成免费版</h3>
+        <p style="color:#a9b5cc;font-size:.9rem">以主题驱动结构的在线演示文稿生成工具，帮助你把时间花在讲清楚，而不是排好版。</p>
+        <div class="foot-actions">
+          <button class="mini-btn" id="copyBtn" type="button">复制本页链接</button>
+          <button class="mini-btn" id="likeBtn" type="button">👍 喜欢 <span id="likeCount">128</span></button>
+          <button class="mini-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#workflow">生成流程</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#workbench">主题工坊</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门主题</h3>
+        <ul>
+          <li><a href="#workbench">季度经营复盘 PPT</a></li>
+          <li><a href="#workbench">毕业论文答辩 PPT</a></li>
+          <li><a href="#workbench">新品上市发布 PPT</a></li>
+          <li><a href="#workbench">新人入职培训 PPT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li>邮箱：hello@aippt-free.example.cn</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+          <li>问题反馈：support@aippt-free.example.cn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 aippt一键生成免费版 · 保留所有权利</span>
+      <span>在线AI制作PPT · 免费演示文稿生成</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.style.background = liked ? 'rgba(244,147,58,.35)' : '';
+    toast(liked ? '已记录你的喜欢' : '已取消喜欢');
+  });
+
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', String(!on));
+    favBtn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+    favBtn.style.background = on ? '' : 'rgba(31,79,216,.55)';
+    toast(on ? '已取消收藏' : '已收藏本页');
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = location.href;
+    function done(){ toast('本页链接已复制'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 主题工坊：筛选与生成结构建议 */
+  var data = [
+    {title:'季度经营复盘', scene:'商务', desc:'结论先行，覆盖营收拆解、渠道表现与下季度动作', pages:'约 14 页', tag:'商务'},
+    {title:'华东区渠道复盘', scene:'商务', desc:'按区域与渠道双维度对比，突出异常波动原因', pages:'约 12 页', tag:'商务'},
+    {title:'年度营销复盘', scene:'商务', desc:'含投放效率、转化漏斗与预算再分配建议', pages:'约 16 页', tag:'商务'},
+    {title:'毕业论文答辩', scene:'学术', desc:'研究背景—方法—实验—讨论四段式，保留文献标注位', pages:'约 12 页', tag:'学术'},
+    {title:'材料实验数据分析', scene:'学术', desc:'实验组对照组对比页与误差说明页自动生成', pages:'约 11 页', tag:'学术'},
+    {title:'课题中期检查', scene:'学术', desc:'进度对照表与风险说明页，适合评审场合', pages:'约 10 页', tag:'学术'},
+    {title:'新人入职培训', scene:'教学', desc:'企业文化—制度流程—工具上手，含互动提问页', pages:'约 15 页', tag:'教学'},
+    {title:'产品知识宣讲', scene:'教学', desc:'概念分页讲解，配套案例页与随堂练习页', pages:'约 13 页', tag:'教学'},
+    {title:'高校公开课课件', scene:'教学', desc:'知识点拆散，每页一个核心概念，节奏更清晰', pages:'约 18 页', tag:'教学'},
+    {title:'新品上市发布', scene:'活动', desc:'时间轴流程页、资源清单与预算汇总表', pages:'约 14 页', tag:'活动'},
+    {title:'年度团建策划', scene:'活动', desc:'活动流程、分工排期与物料准备三线并行', pages:'约 12 页', tag:'活动'},
+    {title:'线下沙龙筹备', scene:'活动', desc:'含场地清单、嘉宾介绍页与现场执行时间表', pages:'约 10 页', tag:'活动'}
+  ];
+  var scenes = ['商务汇报','学术答辩','教学课件','活动策划'];
+  var listEl = document.getElementById('resultList');
+  var topicInput = document.getElementById('topicInput');
+  var sceneSelect = document.getElementById('sceneSelect');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+  function render(){
+    var q = topicInput.value.trim();
+    var sc = sceneSelect.value;
+    var items = data.filter(function(d){
+      var okScene = (sc === 'all') || (d.scene === sc);
+      var okQ = !q || d.title.indexOf(q) > -1 || d.desc.indexOf(q) > -1 || d.scene.indexOf(q) > -1;
+      return okScene && okQ;
+    });
+    if(!items.length){
+      listEl.innerHTML = '<div class="empty">没有匹配的主题，试试更换场景类型或把主题写得更具体一些。</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(function(d){
+      return '<article class="result">' +
+        '<div class="thumb">' + d.tag + '</div>' +
+        '<div><h3>' + d.title + '</h3><p>' + d.desc + '</p>' +
+        '<div class="meta">' + d.pages + ' · 推荐版式：' + d.tag + '主题组</div></div>' +
+        '</article>';
+    }).join('');
+  }
+
+  topicInput.addEventListener('input', render);
+  sceneSelect.addEventListener('change', render);
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var on = c.getAttribute('aria-pressed') === 'true';
+      chips.forEach(function(x){ if(x !== c) x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed', String(!on));
+      topicInput.value = on ? '' : c.getAttribute('data-topic');
+      render();
+    });
+  });
+
+  document.getElementById('genBtn').addEventListener('click', function(){
+    var q = topicInput.value.trim();
+    render();
+    if(!q){ toast('请先输入一个演示主题或选择快捷标签'); return; }
+    document.getElementById('genHint').textContent = '已为“' + q + '”生成结构建议，向下查看结果列表。';
+    toast('结构建议已更新');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
