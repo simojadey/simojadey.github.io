@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扒哥爆料_今日爆料首发_每日热点抢先看</title>
+<meta name="description" content="扒哥爆料每日更新今日爆料内容，覆盖行业热点、品牌动态与消费观察，提供线索核实流程与理性读网提示，第一时间掌握全网热议焦点。">
+<meta name="keywords" content="扒哥爆料,今日爆料,热点爆料,行业爆料,品牌动态,爆料线索">
+<meta name="author" content="扒哥爆料">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.pabao-liaobao.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="扒哥爆料_今日爆料首发_每日热点抢先看">
+<meta property="og:description" content="扒哥爆料每日更新今日爆料内容，覆盖行业热点、品牌动态与消费观察，提供线索核实流程与理性读网提示。">
+<meta property="og:url" content="https://www.pabao-liaobao.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "扒哥爆料",
+  "url": "https://www.pabao-liaobao.example/",
+  "logo": "https://www.pabao-liaobao.example/logo.png",
+  "description": "扒哥爆料是专注今日爆料的资讯观察平台，每日整理热点线索、核实进度与公众反馈。",
+  "foundingDate": "2021-06-18",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "杭州",
+    "addressRegion": "浙江",
+    "addressCountry": "CN"
+  },
+  "sameAs": []
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "扒哥爆料",
+  "url": "https://www.pabao-liaobao.example/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.pabao-liaobao.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0b3d91;
+  --accent:#ff7a45;
+  --ink:#16202c;
+  --ink-soft:#4a5a6a;
+  --line:#dfe6ee;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --ok:#12a150;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,42,74,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4.4vw,2.7rem)}
+h2{font-size:clamp(1.35rem,3vw,1.95rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-weight:800;font-size:1.28rem;letter-spacing:.02em;color:var(--brand-dark)}
+.logo span{color:var(--accent)}
+.logo a{color:inherit;text-decoration:none}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .8rem;font-size:.95rem;color:var(--ink);cursor:pointer;
+}
+.nav-toggle:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,.chip:focus-visible{
+  outline:3px solid rgba(31,111,235,.45);outline-offset:2px;
+}
+.main-nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:999px;color:var(--ink-soft);
+  font-size:.95rem;font-weight:600;text-decoration:none;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:#eaf1fb;color:var(--brand-dark)}
+.main-nav a.active{background:var(--brand);color:#fff}
+.header-cta{
+  background:var(--accent);color:#fff;border:none;border-radius:999px;
+  padding:.55rem 1.1rem;font-weight:700;cursor:pointer;font-size:.92rem;
+  transition:transform .18s,box-shadow .18s;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(255,122,69,.35)}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#0b3d91 0%,#1f6feb 55%,#3f9bff 100%);
+  padding:clamp(2.4rem,7vw,4.6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:-30% -10% auto auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;position:relative;z-index:1}
+.hero .kicker{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);
+  padding:.28rem .85rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em;margin-bottom:1rem;
+}
+.hero h1{color:#fff;margin-bottom:.5rem}
+.hero h1 em{font-style:normal;color:#ffe07a}
+.hero p{color:#e9f2ff;font-size:1.02rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;font-weight:700;
+  font-size:.95rem;cursor:pointer;border:2px solid transparent;text-decoration:none;
+  transition:transform .18s,background .2s,color .2s,border-color .2s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{color:#fff;font-size:1rem;margin-bottom:.55rem}
+.hero-list{list-style:none;margin:0;padding:0}
+.hero-list li{
+  display:flex;justify-content:space-between;gap:.6rem;font-size:.9rem;color:#e9f2ff;
+  padding:.45rem 0;border-bottom:1px dashed rgba(255,255,255,.24);
+}
+.hero-list li:last-child{border-bottom:none}
+.hero-list time{color:#ffe07a;white-space:nowrap}
+/* sections */
+section{padding:clamp(2.4rem,6vw,4rem) 0}
+.section-head{max-width:60ch;margin-bottom:1.8rem}
+.section-head .eyebrow{color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+.section-head p{color:var(--ink-soft)}
+.alt{background:#fff}
+/* filter bar */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;min-width:220px}
+.search-box input{
+  flex:1;padding:.62rem .9rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-box button{
+  background:var(--brand);color:#fff;border:none;border-radius:999px;
+  padding:.62rem 1.15rem;font-weight:700;cursor:pointer;font-size:.93rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:.42rem .95rem;border-radius:999px;cursor:pointer;font-size:.88rem;
+  font-weight:600;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.88rem;color:var(--ink-soft);margin-bottom:1rem}
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9dcf6}
+.card-media{aspect-ratio:16/9;overflow:hidden;background:#dde8f7}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.tag{
+  display:inline-block;align-self:flex-start;font-size:.76rem;font-weight:700;
+  color:var(--brand-dark);background:#e8f1fd;border-radius:6px;padding:.15rem .5rem;margin-bottom:.55rem;
+}
+.card h3{font-size:1.05rem;margin-bottom:.45rem}
+.card p{font-size:.92rem;color:var(--ink-soft);margin-bottom:.9rem}
+.card-meta{font-size:.8rem;color:#7d8b9a;margin-bottom:.8rem}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .78rem;
+  font-size:.82rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.32rem;
+  transition:all .18s;font-weight:600;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.liked{color:#fff;background:var(--accent);border-color:var(--accent)}
+.act.saved{color:#fff;background:var(--ok);border-color:var(--ok)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.6rem 1rem;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line);
+}
+.timeline li{position:relative;padding:0 0 1.5rem 2.2rem}
+.timeline li::before{
+  content:"";position:absolute;left:3px;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline h3{font-size:1rem;margin-bottom:.25rem}
+.timeline .when{font-size:.82rem;color:var(--brand);font-weight:700}
+.timeline p{font-size:.93rem;color:var(--ink-soft);margin-bottom:0}
+/* two column info */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;box-shadow:var(--shadow);
+}
+.panel h3{margin-bottom:.7rem}
+.panel ul{margin:0;padding-left:1.15rem}
+.panel li{margin-bottom:.5rem;font-size:.94rem;color:var(--ink-soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:1rem}
+.stat{background:#eef4fd;border-radius:12px;padding:.9rem 1rem;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-dark)}
+.stat span{font-size:.84rem;color:var(--ink-soft)}
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:.95rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--brand);line-height:1}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#0e2f63,#1f6feb);
+  color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#e2eeff;margin-bottom:0}
+.cta-band .btn-ghost{border-color:#fff}
+/* footer */
+footer{background:#0c1c30;color:#b9c9dd;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.8rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.45rem;font-size:.9rem}
+footer a{color:#b9c9dd}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;text-align:center;color:#8ba0ba}
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#12243c;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;
+  box-shadow:0 12px 28px rgba(0,0,0,.25);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(8,20,36,.6);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:110;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;width:min(520px,100%);
+  box-shadow:var(--shadow);max-height:86vh;overflow:auto;
+}
+.modal-box h3{margin-bottom:.5rem}
+.modal-box p{font-size:.93rem;color:var(--ink-soft)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem;flex-wrap:wrap}
+.btn-solid{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer}
+.btn-line{background:#fff;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer}
+textarea{
+  width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;
+  padding:.7rem;font-family:inherit;font-size:.93rem;resize:vertical;color:var(--ink);
+}
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 22px rgba(31,111,235,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .header-cta{display:none}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:0 14px 26px rgba(16,42,74,.12);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.7rem .9rem;border-radius:10px}
+  .header-inner{position:relative}
+  .foot-grid{grid-template-columns:1fr}
+  .timeline li{padding-left:1.9rem}
+}
+@media (max-width:480px){
+  body{font-size:15px}
+  .grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><a href="#top">扒哥<span>爆料</span></a></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#today">今日爆料</a></li>
+        <li><a href="#timeline">爆料时间线</a></li>
+        <li><a href="#method">核实准则</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">爆料投稿</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" id="headerSubmit">我要投稿</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">每日 08:00 更新 · 2026年12月24日</span>
+        <h1>扒哥爆料，把<em>今日爆料</em>拆开给你看</h1>
+        <p>这里不追逐情绪，只追线索。扒哥爆料汇总每日行业内外的热点线索、核实进度与公众反馈，帮助读者在喧闹的信息流中看清事实顺序、时间节点与后续走向。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#today">浏览今日爆料</a>
+          <button class="btn btn-ghost" id="heroSubmit">提供一条线索</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="今日爆料快报">
+        <h3>今日爆料 · 快报速览</h3>
+        <ul class="hero-list">
+          <li><span>某连锁消费品牌加盟政策调整</span><time>08:10</time></li>
+          <li><span>新能源汽车售后条例征求意见</span><time>09:25</time></li>
+          <li><span>短视频达人带货合约纠纷</span><time>11:40</time></li>
+          <li><span>职教机构退费流程新规落地</span><time>14:05</time></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 今日爆料 -->
+  <section id="today" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">TODAY</span>
+        <h2>今日爆料精选：六条正在发酵的线索</h2>
+        <p>以下内容均由扒哥爆料编辑部依据公开信息与读者反馈整理，按话题类别归档。你可以用关键词搜索或点击标签筛选，快速定位关心的方向。</p>
+      </div>
+
+      <div class="toolbar">
+        <form class="search-box" id="searchForm" role="search" aria-label="搜索今日爆料">
+          <input type="search" id="searchInput" placeholder="输入关键词，如：退费、加盟、售后" aria-label="搜索爆料关键词">
+          <button type="submit">搜索</button>
+        </form>
+        <div class="chips" id="chips" role="group" aria-label="话题标签筛选">
+          <button class="chip is-active" data-tag="全部" type="button">全部</button>
+          <button class="chip" data-tag="消费" type="button">消费</button>
+          <button class="chip" data-tag="汽车" type="button">汽车</button>
+          <button class="chip" data-tag="互联网" type="button">互联网</button>
+          <button class="chip" data-tag="教育" type="button">教育</button>
+          <button class="chip" data-tag="职场" type="button">职场</button>
+        </div>
+      </div>
+
+      <p class="result-note" id="resultNote" aria-live="polite">共 6 条今日爆料，当前显示全部。</p>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-tag="消费" data-keywords="连锁品牌 加盟 政策 门店 合同">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70" alt="连锁消费品牌门店内部陈列与顾客交流的场景" loading="lazy" width="800" height="450">
+          </div>
+          <div class="card-body">
+            <span class="tag">消费</span>
+            <h3>连锁品牌加盟政策调整，门店续约条件引关注</h3>
+            <p>多位加盟商反映，新一轮续约方案在供货折扣与考核指标上出现变化。扒哥爆料梳理了历史合同文本，对比出三处关键差异，并整理了品牌方的公开回应。</p>
+            <div class="card-meta">爆料编号 PB-261224-01 · 11 小时前 · 核实中</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条爆料点赞">👍 赞 <b class="like-count">126</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条爆料">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="汽车" data-keywords="新能源汽车 售后 条例 维修 电池">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1592859600972-1b07a020cd91?auto=format&fit=crop&w=800&q=70" alt="新能源汽车充电桩旁车辆正在进行充电作业" loading="lazy" width="800" height="450">
+          </div>
+          <div class="card-body">
+            <span class="tag">汽车</span>
+            <h3>新能源汽车售后条例征求意见，电池检修为焦点</h3>
+            <p>文件草案对维修网点备案、备件价格公示提出更细要求，电池健康度检测标准被单独列出。行业内人士认为，这会改变授权网点与非授权维修店的竞争格局。</p>
+            <div class="card-meta">爆料编号 PB-261224-02 · 5 小时前 · 已交叉核对</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条爆料点赞">👍 赞 <b class="like-count">89</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条爆料">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="互联网" data-keywords="短视频 达人 带货 合约 纠纷 结算">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=70" alt="创作者在电脑前查看短视频带货后台数据的画面" loading="lazy" width="800" height="450">
+          </div>
+          <div class="card-body">
+            <span class="tag">互联网</span>
+            <h3>达人带货合约纠纷集中出现，结算口径成为争议点</h3>
+            <p>近期多起合约纠纷都指向佣金结算周期与退货率扣减规则。扒哥爆料对话了三位从业者，整理出容易忽略的合同条款，并附上了谈判时的沟通建议。</p>
+            <div class="card-meta">爆料编号 PB-261224-03 · 8 小时前 · 多方求证</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条爆料点赞">👍 赞 <b class="like-count">214</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条爆料">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="教育" data-keywords="职业教育 机构 退费 流程 新规">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" alt="几名学员围坐讨论职业技能课程内容的场景" loading="lazy" width="800" height="450">
+          </div>
+          <div class="card-body">
+            <span class="tag">教育</span>
+            <h3>职教机构退费流程新规落地，家长关注执行细节</h3>
+            <p>新规明确退费申请受理时限与分期退款的披露义务，并要求在合同中单独列示服务终止条款。扒哥爆料整理了一份自查清单，方便家长在签约前逐条核对。</p>
+            <div class="card-meta">爆料编号 PB-261224-04 · 3 小时前 · 政策跟踪</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条爆料点赞">👍 赞 <b class="like-count">57</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条爆料">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="职场" data-keywords="加班 调休 用工 考勤 制度">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70" alt="现代办公区内员工在工位处理日常工作的场景" loading="lazy" width="800" height="450">
+          </div>
+          <div class="card-body">
+            <span class="tag">职场</span>
+            <h3>调休制度争议升温，考勤记录如何保存成关键</h3>
+            <p>部分公司调整了加班审批与调休兑换规则，员工对记录留存提出疑问。扒哥爆料提示：打卡截图、审批邮件与排班表都是重要凭证，建议按月归档。</p>
+            <div class="card-meta">爆料编号 PB-261224-05 · 15 小时前 · 持续跟进</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条爆料点赞">👍 赞 <b class="like-count">173</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条爆料">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="消费" data-keywords="预付卡 储值 健身房 退款 门店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=70" alt="健身房器械区域与会员卡办理前台的画面" loading="lazy" width="800" height="450">
+          </div>
+          <div class="card-body">
+            <span class="tag">消费</span>
+            <h3>预付卡消费风险提示：储值金额与门店经营要同步看</h3>
+            <p>年末是健身、美容类门店的促销高峰期。扒哥爆料提醒，单次储值不要超过三个月消费额度，同时留意门店是否公示备案信息与资金监管方式。</p>
+            <div class="card-meta">爆料编号 PB-261224-06 · 2 小时前 · 风险提示</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条爆料点赞">👍 赞 <b class="like-count">95</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条爆料">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 时间线 -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">TIMELINE</span>
+        <h2>今日爆料时间线：一条线看完整天</h2>
+        <p>爆料的价值不只在于快，还在于顺序清晰。下面按时间记录今天几条重点线索的推进过程，包括线索来源、核实动作与待确认事项。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">07:30</span>
+          <h3>线索入库与初筛</h3>
+          <p>编辑部收到关于连锁品牌续约条件变化的读者反馈，第一时间核对合同编号与时间戳，确认信息具备可追溯性后进入今日爆料候选库。</p>
+        </li>
+        <li>
+          <span class="when">09:15</span>
+          <h3>行业文件比对</h3>
+          <p>针对新能源汽车售后条例草案，比对了前一版征求意见稿，逐条标注新增的检测与公示要求，避免对政策方向作出超前解读。</p>
+        </li>
+        <li>
+          <span class="when">11:50</span>
+          <h3>多方交叉求证</h3>
+          <p>就带货合约结算争议，联系了三位从业者与一位行业法务，交叉验证佣金周期与退货扣减口径，最终以其中两份书面合约作为主要依据。</p>
+        </li>
+        <li>
+          <span class="when">14:20</span>
+          <h3>执行细节补充</h3>
+          <p>职教机构退费新规落地后的执行情况成为关注点，补充收集了四家机构的公开合同样本，整理成家长可直接使用的自查清单。</p>
+        </li>
+        <li>
+          <span class="when">16:40</span>
+          <h3>风险提示发布</h3>
+          <p>结合年末预付卡促销高峰，发布储值额度与备案信息核查的提示，并在评论区收集读者补充的线下门店经营情况。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 核实准则 -->
+  <section id="method" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">CREDIBILITY</span>
+        <h2>扒哥爆料的核实准则</h2>
+        <p>我们相信，爆料的可信度来自流程而不是语气。今日爆料的每一条内容，都尽量做到来源清楚、时间明确、多方印证、留有余地。</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>我们坚持的四件事</h3>
+          <ul>
+            <li><strong>来源可追溯：</strong>每条线索都记录提交渠道、提交时间与关键截图，便于复核。</li>
+            <li><strong>多方交叉验证：</strong>涉及合同、政策与财务的内容，至少取得两份独立来源。</li>
+            <li><strong>区分事实与判断：</strong>客观描述已知信息，推测部分明确标注，不与事实混写。</li>
+            <li><strong>保留更正通道：</strong>一旦出现新证据，会在原文补充更正说明，而不是删除痕迹。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>今日爆料数据</h3>
+          <p>统计周期为近三十天，由编辑部工单系统自动汇总，用于观察爆料线索的分布与处理效率。</p>
+          <div class="stats">
+            <div class="stat"><b>412</b><span>累计收到线索</span></div>
+            <div class="stat"><b>86</b><span>完成核实并发布</span></div>
+            <div class="stat"><b>2.4 天</b><span>平均核实周期</span></div>
+            <div class="stat"><b>97%</b><span>线索来源可回溯</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论/互动 -->
+  <section id="voice">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">VOICE</span>
+        <h2>读者眼中的今日爆料</h2>
+        <p>爆料的后续往往藏在这类现场经验里。以下评论来自读者投稿，引用时已去除个人信息，欢迎补充你遇到的实际情况。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">读者反馈</span>
+            <h3>“退费清单很实用”</h3>
+            <p>照着扒哥爆料整理的自查项核对了合同，发现机构没有单独列示服务终止条款，再去沟通时对方很快给出了书面补充。</p>
+            <div class="card-meta">来自 杭州 · 家长读者</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条读者反馈点赞">👍 赞 <b class="like-count">41</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条读者反馈">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">从业补充</span>
+            <h3>“结算口径要看退货率”</h3>
+            <p>做达人投放三年，最容易扯皮的就是退货扣减。今日爆料把条款翻译成了大白话，团队开会前直接拿来做对照。</p>
+            <div class="card-meta">来自 深圳 · 投放负责人</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条从业补充点赞">👍 赞 <b class="like-count">33</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条从业补充">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">行业观察</span>
+            <h3>“希望少一些猜测，多一些依据”</h3>
+            <p>信息轰炸的时候，愿意等一等再下结论的账号不多了。扒哥爆料的更新时间线和核实动作，让判断有据可依。</p>
+            <div class="card-meta">来自 成都 · 媒体从业者</div>
+            <div class="card-actions">
+              <button class="act like-btn" type="button" aria-label="为这条行业观察点赞">👍 赞 <b class="like-count">28</b></button>
+              <button class="act save-btn" type="button" aria-label="收藏这条行业观察">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于今日爆料的常见问题</h2>
+        <p>如果你刚接触扒哥爆料，这里整理了读者最常问的几件事。点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">今日爆料的更新时间是什么时候？</button>
+          <div class="faq-a">每个工作日上午八点前发布当日精选，遇到需要补充核实的线索，会在中午与傍晚进行增补，并在时间线板块记录更新动作。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一条爆料的可信度？</button>
+          <div class="faq-a">可以看三处：是否标注线索编号与发布时间、是否说明信息来源类型、是否存在多方交叉核对记录。我们建议把爆料当作线索起点继续查证，而不是唯一结论。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">我可以向扒哥爆料提供线索吗？</button>
+          <div class="faq-a">可以。点击页面上的投稿入口，填写事件时间、涉及主体与你已有的证据类型。编辑部会在两个工作日内给出初步回复，并告知后续核实方式。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如果发现内容有误怎么办？</button>
+          <div class="faq-a">页面右下角的反馈通道支持提交更正申请。请附上具体段落与对应材料，核实无误后我们会补充更正说明，并同步更新相关时间线。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>你手里的一条线索，可能就是明天的今日爆料</h2>
+          <p>无论是合同细节、门店变动还是行业惯例，只要信息真实、时间明确，都欢迎提交。扒哥爆料会对线索来源严格保密，并在核实后与提供者确认发布内容。</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="ctaSubmit">提交爆料线索</button>
+          <button class="btn btn-ghost" id="copyLink" style="margin-left:.5rem">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>扒哥爆料</h3>
+        <p style="font-size:.9rem">专注今日爆料的资讯观察平台，每日整理热点线索、核实进度与公众反馈，坚持来源清楚、多方印证、允许更正。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#today">今日爆料精选</a></li>
+          <li><a href="#timeline">爆料时间线</a></li>
+          <li><a href="#method">核实准则</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#join" id="footSubmit">爆料投稿入口</a></li>
+          <li><a href="#voice">读者反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 扒哥爆料 · 今日爆料内容为编辑部原创整理，转载请注明出处 · 页面信息更新于 2026年12月24日</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">提交爆料线索</h3>
+    <p>请尽量填写事件时间、涉及主体与已有证据类型，编辑部会在两个工作日内回复。</p>
+    <textarea id="submitText" placeholder="例如：2026年12月20日，某连锁门店通知加盟商调整续约条件……"></textarea>
+    <div class="modal-actions">
+      <button class="btn-line" id="modalCancel" type="button">取消</button>
+      <button class="btn-solid" id="modalSend" type="button">提交线索</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 1. 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+      mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  // 2. 搜索 + 标签筛选
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var searchForm = document.getElementById('searchForm');
+  var chips = document.querySelectorAll('#chips .chip');
+  var resultNote = document.getElementById('resultNote');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = (currentTag === '全部') || (tag === currentTag);
+      var qOk = !q || kw.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      card.hidden = !show;
+      if(show) shown++;
+    });
+    var old = document.querySelector('#cardGrid .empty');
+    if(old) old.remove();
+    if(shown === 0){
+      var div = document.createElement('div');
+      div.className = 'empty';
+      div.innerHTML = '没有匹配到相关爆料。可以换个关键词，或点击“全部”查看今日爆料的完整列表。';
+      document.getElementById('cardGrid').appendChild(div);
+      resultNote.textContent = '共 6 条今日爆料，当前匹配 0 条。';
+    } else {
+      resultNote.textContent = '共 6 条今日爆料，当前匹配 ' + shown + ' 条' + (currentTag !== '全部' ? '（分类：' + currentTag + '）' : '') + '。';
+    }
+  }
+  searchForm.addEventListener('submit', function(e){ e.preventDefault(); applyFilter(); });
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      currentTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  // 3. 点赞 / 收藏 状态切换
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      if(btn.classList.toggle('liked')){
+        countEl.textContent = n + 1;
+      } else {
+        countEl.textContent = Math.max(0, n - 1);
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.toggle('saved')){
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏这条爆料，可在本地记录中回看。');
+      } else {
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏。');
+      }
+    });
+  });
+
+  // 4. FAQ 展开折叠
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 5. 投稿弹窗
+  var modal = document.getElementById('modal');
+  var modalText = document.getElementById('submitText');
+  function openModal(){
+    modal.classList.add('show');
+    modalText.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+  }
+  ['headerSubmit','heroSubmit','ctaSubmit','footSubmit'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+  });
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  document.getElementById('modalSend').addEventListener('click', function(){
+    var val = modalText.value.trim();
+    if(val.length < 8){
+      showToast('请补充更完整的线索描述（至少 8 个字）。');
+      modalText.focus();
+      return;
+    }
+    closeModal();
+    modalText.value = '';
+    showToast('线索已提交，编辑部会在两个工作日内回复你。');
+  });
+
+  // 6. 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('本页链接已复制，欢迎分享今日爆料。'); }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('本页链接已复制，欢迎分享今日爆料。'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接。'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 7. Toast
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  // 8. 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
